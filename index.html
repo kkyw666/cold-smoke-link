@@ -9,9 +9,13 @@
   html,body{height:100%;margin:0;background:#05080d;color:#f4f7fb;
     font:15px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
   .wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
-  .dot{width:38px;height:38px;border-radius:50%;border:3px solid #1b2634;border-top-color:#ffd08a;animation:spin .9s linear infinite}
+  /* 雪山图标 */
+  .mtn{width:76px;height:48px;display:block;margin-bottom:2px}
+  .mtn path{fill:none;stroke:#ffd08a;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+  .mtn .cap{stroke:#f4f7fb;stroke-width:2.2;opacity:.85}
+  .dot{width:34px;height:34px;border-radius:50%;border:3px solid #1b2634;border-top-color:#ffd08a;animation:spin .9s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
-  .t{font-size:17px;letter-spacing:.04em}
+  .t{font-size:17px;letter-spacing:.12em}
   .s{color:#8b9098;font-size:13px}
   a{color:#ffd08a}
   .err{color:#e07a7a}
@@ -19,6 +23,10 @@
 </head>
 <body>
 <div class="wrap">
+  <svg class="mtn" viewBox="0 0 76 48" aria-hidden="true">
+    <path d="M3 42 L24 8 L35 25 L43 13 L73 42 Z"/>
+    <path class="cap" d="M18.5 17.5 L24 8 L29.5 17.5"/>
+  </svg>
   <div class="dot" id="dot"></div>
   <div class="t" id="msg">正在上山…</div>
   <div class="s" id="sub">正在读取最新地址</div>
@@ -27,8 +35,7 @@
 <script>
 (function () {
   'use strict';
-  // 兜底：latest.json 拿不到时用这个地址
-  var FALLBACK = '';
+  var FALLBACK = 'https://carl-weed-accessing-ideas.trycloudflare.com/';
   var msg = document.getElementById('msg');
   var sub = document.getElementById('sub');
   var manual = document.getElementById('manual');
